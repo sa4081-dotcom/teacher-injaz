@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo", "Tajawal", sans-serif;
+  --font-sans: "Tajawal", "Cairo", sans-serif;
+  --color-royal-950: #0F1A3A;
+  --color-royal-900: #172554;
+  --color-royal-800: #1E3A8A;
+  --color-royal-700: #1D4ED8;
+  --color-royal-100: #E8EEF9;
+  --color-royal-50: #F4F7FC;
+  --color-gold-600: #9E7C38;
+  --color-gold-500: #C5A059;
+  --color-gold-400: #D7B978;
+  --color-gold-200: #E9D8B0;
+  --color-gold-100: #F5EFE0;
+  --color-gold-50: #FBF8F0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    direction: rtl;
+    background-color: #F6F8FB;
+    color: #0F172A;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Smooth refined scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Subtle luxury transitions */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel {
+    animation: none;
+  }
+}
+
+/* Print Styles for Museum-Grade A4 Arabic Portfolio */
+@page {
+  size: A4 portrait;
+  margin: 12mm 14mm;
+}
+
+@page coverPage {
+  size: A4 portrait;
+  margin: 0mm;
+}
+
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-cover-sheet {
+    page: coverPage;
+    width: 210mm;
+    height: 296mm;
+    max-height: 296mm;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    box-sizing: border-box;
+    padding: 12mm;
+    background: #FFFFFF !important;
+  }
+
+  .print-cover-sheet.last-cover-only {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-section-block {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-section-block.first-printed-section {
+    page-break-before: auto;
+    break-before: auto;
+  }
+
+  .print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
